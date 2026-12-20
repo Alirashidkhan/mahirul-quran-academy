@@ -788,51 +788,10 @@ html[dir=rtl] .langmenu{right:auto;left:0}
 .lx-head .langbtn:hover .gl,.lx-head.open .langbtn .gl{color:var(--gold-b2)}
 .lx-head .langbtn .cur{display:none}
 .lx-head .langbtn .code{display:inline;letter-spacing:.06em;font-size:.82rem}
-@media (min-width:1500px){.lx-head .langbtn .cur{display:inline}.lx-head .langbtn .code{display:none}}
+
 html[dir=rtl] .lx-head{margin-left:0;margin-right:.6rem}
 @media (max-width:1180px){.lx-head{margin-left:0}}
-/* Translated pages need more room: switch to the compact header on laptops too */
-@media (min-width:1181px) and (max-width:1799px){
-  html[class*="lang-"] .burger{display:flex}
-  html[class*="lang-"] .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:.5rem 1.25rem 1rem;max-height:80vh;overflow:auto}
-  html[class*="lang-"] .nav.open{display:flex}
-  html[class*="lang-"] .nav>li>a{padding:.7rem 0;border-bottom:1px solid var(--line)}
-  html[class*="lang-"] .nav>li>a:hover,html[class*="lang-"] .nav>li>a[aria-current]{box-shadow:none}
-  html[class*="lang-"] .nav>li.has>a::after{display:none}
-  html[class*="lang-"] .nav>li.apply>a{margin:.8rem 0 0;text-align:center}
-  html[class*="lang-"] .drop{display:block;position:static;border:0;box-shadow:none;padding:0 0 0 1rem;min-width:0}
-  html[class*="lang-"] .drop a{padding:.4rem 0;font-size:.82rem;color:var(--muted)}
-  html[class*="lang-"] .hbar{position:relative}
-  html[class*="lang-"] .nav>li.login>a{margin:.8rem 0 0;text-align:center}
-  html[class*="lang-"] .nav>li.apply>a{margin-top:.5rem}
-  html[class*="lang-"] input,html[class*="lang-"] select,html[class*="lang-"] textarea{font-size:16px}
-  html[class*="lang-"] .nav>li>a{display:flex;align-items:center}
-  html[class*="lang-"] .site-f{padding-bottom:4.2rem}
-  html[class*="lang-"] .util .l{display:none}
-  html[class*="lang-"] .util .wrap{justify-content:center}
-  html[class*="lang-"] .util .r{width:100%;justify-content:space-between}
-  html[class*="lang-"] .util .r a{flex:1 1 auto;justify-content:center;padding:0 .4rem;min-height:40px;font-size:.78rem}
-  html[class*="lang-"] .util .r a:first-child,html[class*="lang-"] .util .r a:last-child{padding:0 .4rem}
-  html[class*="lang-"] .hbar{gap:.5rem}
-  html[class*="lang-"] .brand{min-width:0;flex:1 1 auto}
-  html[class*="lang-"] .hig{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:1px solid var(--line-d);border-radius:var(--r);color:var(--g700);background:#fff}
-  html[class*="lang-"] .hig:hover{background:var(--g50);color:var(--g900)}
-  html[class*="lang-"] .hig svg{width:20px;height:20px}
-  html[class*="lang-"] .burger{flex:none}
-  html[class*="lang-"] .util .r .lang{flex:1 1 auto;justify-content:center;padding:0 .4rem;min-height:40px}
-  html[class*="lang-"] .util .r a:nth-child(2){padding-left:.4rem}
-  html[class*="lang-"] .util .r a.ig{display:none}
-  html[class*="lang-"] .lx-top{display:none!important}
-  html[class*="lang-"] .lx-head{display:inline-flex;flex:none}
-  html[class*="lang-"] .lx-head .langbtn{height:44px;padding:0 .8rem;color:var(--g800);background:#fff;border:1.5px solid var(--gold);box-shadow:0 2px 8px rgba(111,84,18,.18);gap:.45rem}
-  html[class*="lang-"] .lx-head .langbtn:hover,html[class*="lang-"] .lx-head.open .langbtn{background:var(--g900);border-color:var(--g900);color:#fff}
-  html[class*="lang-"] .lx-head .langbtn .gl{color:var(--g700)}
-  html[class*="lang-"] .lx-head .langbtn:hover .gl,html[class*="lang-"] .lx-head.open .langbtn .gl{color:var(--gold-b2)}
-  html[class*="lang-"] .lx-head .langbtn .cur,html[class*="lang-"] .lx-head .langbtn .ch{display:none}
-  html[class*="lang-"] .lx-head .langbtn .code{display:inline;letter-spacing:.06em;font-size:.82rem}
-  html[class*="lang-"] .util .r a:nth-child(2){padding-left:.4rem}
-  html[class*="lang-"] .util .r .langx{margin:0}
-}
+
 /* Translated typography: scripts need smaller, calmer headings */
 html.lang-ml h1,html.lang-kn h1{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.3}
 html.lang-ml h2,html.lang-kn h2{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.35}
@@ -869,3 +828,29 @@ html[class*="lang-"] td,html[class*="lang-"] th,html[class*="lang-"] p,html[clas
   html[class*="lang-"] td:first-child::before{display:none}
   html[class*="lang-"] td:last-child{padding-bottom:.6rem}
 }
+/* Header never wraps: brand, links and buttons stay on one line */
+.brand,.brand span,.brand b,.brand small{white-space:nowrap}
+.nav>li>a,.nav>li.login>a,.nav>li.apply>a{white-space:nowrap}
+.nav{flex-wrap:nowrap}
+.hbar>*{flex-shrink:0}
+.hbar>.nav{flex-shrink:1;min-width:0}
+@media (min-width:1181px) and (max-width:1500px){.brand img{width:40px;height:40px}.brand b{font-size:1.05rem}.brand small{letter-spacing:.1em}.nav>li>a{font-size:.84rem;padding-left:.5rem;padding-right:.5rem}.nav>li.login>a,.nav>li.apply>a{padding-left:.9rem;padding-right:.9rem}}
+
+/* Translated desktop: full menu, tightened so longer words fit on one line */
+@media (min-width:1181px){
+ html[class*="lang-"] .nav>li>a{font-size:.8rem;padding-left:.4rem;padding-right:.4rem;white-space:nowrap}
+ html[class*="lang-"] .nav>li.login>a,html[class*="lang-"] .nav>li.apply>a{padding-left:.7rem;padding-right:.7rem}
+ html[class*="lang-"] .hbar{gap:.6rem}
+ html[class*="lang-"] .brand b{font-size:1rem}
+ html[class*="lang-"] .lx-head .langbtn .cur{display:none}
+}
+@media (min-width:1181px) and (max-width:1320px){html[class*="lang-"] .hig{display:none}}
+/* Desktop header order in every language: brand | menu ... | language | Instagram */
+@media (min-width:1181px){
+ .hbar{justify-content:flex-start}
+ .brand{order:1}
+ .nav{order:2;margin-inline-start:auto}
+ .lx-head,html[dir=rtl] .lx-head{order:3;margin-left:0;margin-right:0;margin-inline-start:1rem}
+ .hig{order:4}
+}
+@media (min-width:1381px){html[class*="lang-"] .nav>li>a{font-size:.88rem;padding-left:.6rem;padding-right:.6rem}html[class*="lang-"] .lx-head .langbtn .cur{display:inline}html[class*="lang-"] .lx-head .langbtn .code{display:none}}
