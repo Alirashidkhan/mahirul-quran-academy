@@ -85,7 +85,7 @@
     f.href = 'https://fonts.googleapis.com/css2?family=' + FONTS[lang] + '&display=swap';
     document.head.appendChild(f);
   }
-  document.querySelectorAll('.brand,.mgd,[lang="ar"],.ar,.bism').forEach(function (e) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); });
+  document.querySelectorAll('.brand,.fbrand,.mgd,[lang="ar"],.ar,.bism,a[href*="instagram.com"],a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me"] .num').forEach(function (e) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); });
 
   var current = cookieLang();
   var boxes = document.querySelectorAll('.langx');
@@ -134,7 +134,6 @@
   });
   document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.langx')) closeAll(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var o = document.querySelector('.langx.open .langbtn'); closeAll(); if (o) o.focus(); } });
-  window.addEventListener('scroll', function () { closeAll(); }, { passive: true });
 
   apply(current);
   if (current !== 'en') {
@@ -144,10 +143,15 @@
     window.googleTranslateElementInit = function () {
       new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'ar,ml,kn', autoDisplay: false }, 'google_translate_element');
     };
-    var s = document.createElement('script');
-    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-    s.async = true;
-    document.head.appendChild(s);
+    var tries = 0;
+    (function load() {
+      var s = document.createElement('script');
+      s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit' + (tries ? '&r=' + tries : '');
+      s.async = true;
+      s.onerror = function () { if (tries++ < 3) setTimeout(load, 1500 * tries); };
+      document.head.appendChild(s);
+      setTimeout(function () { if (!window.google || !google.translate) { if (tries++ < 3) load(); } }, 6000);
+    })();
   }
 })();
 
