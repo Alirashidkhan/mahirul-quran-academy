@@ -58,8 +58,7 @@
 /* Language switcher: Arabic, Malayalam, Kannada via automatic translation */
 (function () {
   'use strict';
-  var sel = document.getElementById('langSel');
-  var LANGS = { en: 1, ar: 1, ml: 1, kn: 1 };
+  var NAMES = { en: ['English', 'EN'], ar: ['العربية', 'AR'], ml: ['മലയാളം', 'ML'], kn: ['ಕನ್ನಡ', 'KN'] };
   var FONTS = {
     ar: 'Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Arabic:wght@400;600',
     ml: 'Noto+Sans+Malayalam:wght@400;600&family=Noto+Serif+Malayalam:wght@500;700',
@@ -67,7 +66,7 @@
   };
   function cookieLang() {
     var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[a-z-]+\/([a-z-]+)/i);
-    return m && LANGS[m[1]] ? m[1] : 'en';
+    return m && NAMES[m[1]] ? m[1] : 'en';
   }
   function setCookie(v) {
     var host = location.hostname, exp = v ? '' : ';expires=Thu, 01 Jan 1970 00:00:00 GMT';
@@ -86,18 +85,57 @@
     f.href = 'https://fonts.googleapis.com/css2?family=' + FONTS[lang] + '&display=swap';
     document.head.appendChild(f);
   }
-  // Keep names, numbers and Arabic text exactly as written
   document.querySelectorAll('.brand,.mgd,[lang="ar"],.ar,.bism').forEach(function (e) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); });
 
   var current = cookieLang();
-  if (sel) {
-    sel.value = current;
-    sel.addEventListener('change', function () {
-      var v = sel.value;
-      setCookie(v === 'en' ? '' : v);
-      location.reload();
+  var boxes = document.querySelectorAll('.langx');
+  function closeAll(except) {
+    boxes.forEach(function (b) {
+      if (b === except) return;
+      b.classList.remove('open');
+      b.querySelector('.langbtn').setAttribute('aria-expanded', 'false');
+      b.querySelector('.langmenu').hidden = true;
     });
   }
+  boxes.forEach(function (box) {
+    var btn = box.querySelector('.langbtn'), menu = box.querySelector('.langmenu');
+    box.querySelector('[data-cur]').textContent = NAMES[current][0];
+    box.querySelector('[data-code]').textContent = NAMES[current][1];
+    menu.querySelectorAll('button[data-l]').forEach(function (it) {
+      var on = it.getAttribute('data-l') === current;
+      it.setAttribute('aria-checked', on ? 'true' : 'false');
+      it.classList.toggle('on', on);
+      it.addEventListener('click', function () {
+        var v = it.getAttribute('data-l');
+        if (v === current) { closeAll(); return; }
+        setCookie(v === 'en' ? '' : v);
+        location.reload();
+      });
+    });
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !box.classList.contains('open');
+      closeAll(box);
+      box.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu.hidden = !open;
+      if (open) {
+        var r = btn.getBoundingClientRect();
+        box.style.setProperty('--lt', (r.bottom + 8) + 'px');
+        var first = menu.querySelector('.on') || menu.querySelector('button');
+        if (first) first.focus();
+      }
+    });
+    menu.addEventListener('keydown', function (e) {
+      var items = [].slice.call(menu.querySelectorAll('button')), i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.langx')) closeAll(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var o = document.querySelector('.langx.open .langbtn'); closeAll(); if (o) o.focus(); } });
+  window.addEventListener('scroll', function () { closeAll(); }, { passive: true });
+
   apply(current);
   if (current !== 'en') {
     var box = document.createElement('div');
@@ -110,5 +148,41 @@
     s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
     s.async = true;
     document.head.appendChild(s);
+  }
+})();
+
+/* Polish: scroll progress, header shadow, back-to-top, upcoming dates */
+(function () {
+  'use strict';
+  var bar = document.createElement('div'); bar.id = 'progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+  var top = document.createElement('button'); top.className = 'totop notranslate'; top.type = 'button'; top.setAttribute('aria-label', 'Back to top');
+  top.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+  top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.body.appendChild(top);
+  var tick = false;
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop, h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? Math.min(100, y / h * 100) : 0) + '%';
+    document.body.classList.toggle('scrolled', y > 8);
+    top.classList.toggle('show', y > 700);
+    tick = false;
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  var up = document.getElementById('upcoming');
+  if (up) {
+    var ev = []; try { ev = JSON.parse(up.getAttribute('data-events')); } catch (e) {}
+    var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    function P(s) { var a = s.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
+    var list = ev.filter(function (e) { return P(e[1]) >= now; }).slice(0, 3);
+    if (!list.length) list = ev.slice(-1);
+    up.innerHTML = list.map(function (e) {
+      var a = P(e[0]), b = P(e[1]), same = e[0] === e[1];
+      var range = same ? a.getDate() + ' ' + M[a.getMonth()] + ' ' + a.getFullYear() : a.getDate() + ' ' + M[a.getMonth()] + ' – ' + b.getDate() + ' ' + M[b.getMonth()] + ' ' + b.getFullYear();
+      var live = !same && a <= now && b >= now ? ' · happening now' : '';
+      return '<div class="it"><div class="d"><b>' + a.getDate() + '</b><span>' + M[a.getMonth()] + '</span></div><div class="t"><strong>' + e[2] + '</strong><small>' + range + live + '</small><span class="tag ' + e[3] + '">' + e[3] + '</span></div></div>';
+    }).join('');
   }
 })();
