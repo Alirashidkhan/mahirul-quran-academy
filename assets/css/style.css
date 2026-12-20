@@ -620,3 +620,47 @@ th{overflow-wrap:normal;word-break:normal}
 td,th{overflow-wrap:break-word;word-break:normal;hyphens:manual}
 @media (min-width:721px){tbody td:first-child{min-width:7.5rem}}
 .nw{white-space:nowrap}
+
+/* ===== Language switcher (automatic translation) ===== */
+.util .r .lang{display:inline-flex;align-items:center;gap:.4rem;padding:0 .95rem 0 0;min-height:36px;color:#fff;position:relative}
+.util .r .lang select{appearance:none;-webkit-appearance:none;background:transparent;color:#fff;border:0;font:600 .78rem var(--sans);padding:.35rem 1.1rem .35rem 0;cursor:pointer;min-height:36px;max-width:96px;
+  background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 7px) 55%,calc(100% - 3px) 55%;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
+.util .r .lang select option{color:#0b2a1b;background:#fff}
+.util .r .lang select:focus-visible{outline:2px solid var(--gold-b2);outline-offset:2px}
+@media (max-width:1120px){.util .r .lang{flex:1 1 auto;justify-content:center;padding:0 .4rem;min-height:40px}.util .r a:nth-child(2){padding-left:.4rem}}
+@media (max-width:360px){.util .r .lang svg{display:none}.util .r .lang select{font-size:.72rem;max-width:70px}}
+#google_translate_element{position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;clip:rect(0 0 0 0)}
+.goog-te-banner-frame,.skiptranslate iframe,body>.skiptranslate,#goog-gt-tt,.goog-tooltip,.goog-te-balloon-frame{display:none!important}
+body{top:0!important;position:static!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+font{background:none!important;box-shadow:none!important}
+html.lang-ml body,html.lang-ml button,html.lang-ml input,html.lang-ml select,html.lang-ml textarea{font-family:'Noto Sans Malayalam',var(--sans)}
+html.lang-kn body,html.lang-kn button,html.lang-kn input,html.lang-kn select,html.lang-kn textarea{font-family:'Noto Sans Kannada',var(--sans)}
+html.lang-ar body,html.lang-ar button,html.lang-ar input,html.lang-ar select,html.lang-ar textarea{font-family:'Noto Naskh Arabic','Noto Sans Arabic',var(--sans)}
+html.lang-ml h1,html.lang-ml h2,html.lang-ml h3,html.lang-ml .brand b{font-family:'Noto Serif Malayalam','Noto Sans Malayalam',serif}
+html.lang-kn h1,html.lang-kn h2,html.lang-kn h3,html.lang-kn .brand b{font-family:'Noto Serif Kannada','Noto Sans Kannada',serif}
+html.lang-ml .ar,html.lang-kn .ar,html.lang-ar .ar,.ar{font-family:'Amiri',serif}
+html.lang-ml h1,html.lang-kn h1{line-height:1.25}
+html.lang-ml,html.lang-kn{--tracking:0}
+html.lang-ml .eyebrow,html.lang-kn .eyebrow,html.lang-ml th,html.lang-kn th,html.lang-ml .lbl,html.lang-kn .lbl,html.lang-ml .brand small,html.lang-kn .brand small,html.lang-ar .eyebrow,html.lang-ar th,html.lang-ar .lbl,html.lang-ar .brand small{letter-spacing:0!important;text-transform:none!important}
+/* Right-to-left (Arabic) */
+html[dir=rtl] body{text-align:right}
+html[dir=rtl] ul,html[dir=rtl] ol{padding-left:0;padding-right:1.15rem}
+html[dir=rtl] .breadcrumb,html[dir=rtl] .toc,html[dir=rtl] .pager{direction:rtl}
+html[dir=rtl] .toc ol{border-left:0;border-right:1px solid var(--line-d)}
+html[dir=rtl] .util .r a{border-left:0;border-right:1px solid rgba(255,255,255,.22)}
+html[dir=rtl] .util .r a:first-child{border-right:0}
+html[dir=rtl] .lead,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{text-align:right}
+html[dir=rtl] .lp-hero .copy,html[dir=rtl] .lp-hero{text-align:right}
+@media (max-width:1020px){html[dir=rtl] .lp-hero .copy,html[dir=rtl] .lp-hero{text-align:center}}
+html[dir=rtl] .wa-float,html[dir=rtl] .wa{right:auto;left:1rem}
+html[dir=rtl] .skip{left:auto;right:-999px}
+html[dir=rtl] .skip:focus{right:6px;left:auto}
+/* Phones/tablets: Instagram lives in the header, so the banner keeps four items on one line */
+@media (max-width:1120px){.util .r a.ig{display:none}}
+@media (max-width:480px){
+  .util .r a[href*="wa.me"]{display:none}
+  .util .r .lang svg{display:none}
+  .util .r .lang{padding:0 .4rem}
+}
+html[dir=rtl] .hp{left:auto;right:-9999px}

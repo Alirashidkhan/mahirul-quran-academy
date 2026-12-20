@@ -54,3 +54,61 @@
 
   document.querySelectorAll('[data-year]').forEach(function (n) { n.textContent = new Date().getFullYear(); });
 })();
+
+/* Language switcher: Arabic, Malayalam, Kannada via automatic translation */
+(function () {
+  'use strict';
+  var sel = document.getElementById('langSel');
+  var LANGS = { en: 1, ar: 1, ml: 1, kn: 1 };
+  var FONTS = {
+    ar: 'Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Arabic:wght@400;600',
+    ml: 'Noto+Sans+Malayalam:wght@400;600&family=Noto+Serif+Malayalam:wght@500;700',
+    kn: 'Noto+Sans+Kannada:wght@400;600&family=Noto+Serif+Kannada:wght@500;700'
+  };
+  function cookieLang() {
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[a-z-]+\/([a-z-]+)/i);
+    return m && LANGS[m[1]] ? m[1] : 'en';
+  }
+  function setCookie(v) {
+    var host = location.hostname, exp = v ? '' : ';expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    var val = v ? '/en/' + v : '';
+    document.cookie = 'googtrans=' + val + ';path=/' + exp;
+    if (host.indexOf('.') > -1) document.cookie = 'googtrans=' + val + ';path=/;domain=' + host + exp;
+  }
+  function apply(lang) {
+    var h = document.documentElement;
+    h.className = h.className.replace(/\blang-\w+\b/g, '').trim();
+    if (lang === 'en') { h.setAttribute('dir', 'ltr'); return; }
+    h.classList.add('lang-' + lang);
+    h.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    var f = document.createElement('link');
+    f.rel = 'stylesheet';
+    f.href = 'https://fonts.googleapis.com/css2?family=' + FONTS[lang] + '&display=swap';
+    document.head.appendChild(f);
+  }
+  // Keep names, numbers and Arabic text exactly as written
+  document.querySelectorAll('.brand,.mgd,[lang="ar"],.ar,.bism').forEach(function (e) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); });
+
+  var current = cookieLang();
+  if (sel) {
+    sel.value = current;
+    sel.addEventListener('change', function () {
+      var v = sel.value;
+      setCookie(v === 'en' ? '' : v);
+      location.reload();
+    });
+  }
+  apply(current);
+  if (current !== 'en') {
+    var box = document.createElement('div');
+    box.id = 'google_translate_element';
+    document.body.appendChild(box);
+    window.googleTranslateElementInit = function () {
+      new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'ar,ml,kn', autoDisplay: false }, 'google_translate_element');
+    };
+    var s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+})();
