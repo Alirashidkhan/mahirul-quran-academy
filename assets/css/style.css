@@ -612,3 +612,6 @@ td,th{overflow-wrap:anywhere;word-break:normal}
   td:first-child::before{display:none}
   td:last-child{padding-bottom:.6rem}
 }
+
+/* Table headers never break mid-word */
+th{overflow-wrap:normal;word-break:normal}
