@@ -615,3 +615,8 @@ td,th{overflow-wrap:anywhere;word-break:normal}
 
 /* Table headers never break mid-word */
 th{overflow-wrap:normal;word-break:normal}
+
+/* Tables: wrap only at spaces; columns size to their longest word */
+td,th{overflow-wrap:break-word;word-break:normal;hyphens:manual}
+@media (min-width:721px){tbody td:first-child{min-width:7.5rem}}
+.nw{white-space:nowrap}
