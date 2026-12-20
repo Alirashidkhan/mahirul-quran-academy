@@ -79,13 +79,30 @@
     h.className = h.className.replace(/\blang-\w+\b/g, '').trim();
     if (lang === 'en') { h.setAttribute('dir', 'ltr'); return; }
     h.classList.add('lang-' + lang);
-    h.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    h.setAttribute('dir', 'ltr');
+    if (lang === 'ar') {
+      /* flip to right-to-left only once the translation has really been applied, never on English text */
+      var flip = function () { if (/\btranslated-rtl\b/.test(h.className)) h.setAttribute('dir', 'rtl'); };
+      new MutationObserver(flip).observe(h, { attributes: true, attributeFilter: ['class'] }); flip();
+    }
     var f = document.createElement('link');
     f.rel = 'stylesheet';
     f.href = 'https://fonts.googleapis.com/css2?family=' + FONTS[lang] + '&display=swap';
     document.head.appendChild(f);
   }
-  document.querySelectorAll('.brand,.fbrand,.mgd,[lang="ar"],.ar,.bism,a[href*="instagram.com"],a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me"] .num').forEach(function (e) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); });
+  document.querySelectorAll('.brand,.fbrand,.mgd,[lang="ar"],.ar,.bism,a[href*="instagram.com"],a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me"] .num,.util a[href*="wa.me"]').forEach(function (e) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); });
+  /* Phone numbers stay Latin and untranslated, but the words around them (e.g. 'Call') translate */
+  document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+    var t = a.textContent.trim();
+    if (!/^\+?[0-9][0-9\s-]*$/.test(t) && a.children.length === 0) {
+      a.classList.remove('notranslate'); a.removeAttribute('translate');
+      a.innerHTML = a.innerHTML.replace(/(\+?\d[\d\s-]{8,}\d)/, '<span class="notranslate" translate="no">$1</span>');
+    }
+  });
+  var fb = document.querySelector('.fbot > span');
+  if (fb) fb.innerHTML = fb.innerHTML.replace("Mahirul Qur'an International Academy", '<span class="notranslate" translate="no">Mahirul Qur\'an International Academy</span>');
+  /* Bare numbers (01, 02...) are mistranslated by Google (months, other scripts): lock them */
+  document.querySelectorAll('main td,main th,main li,main p,main em,main b,main span,main strong,main small,main i,.site-f span,.site-f small').forEach(function (e) { if (!e.children.length && /^\s*[0-9][0-9\s.,:%+\-\u2013\/]*\s*$/.test(e.textContent)) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); } });
 
   var current = cookieLang();
   var boxes = document.querySelectorAll('.langx');

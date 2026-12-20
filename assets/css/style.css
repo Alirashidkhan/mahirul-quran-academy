@@ -854,3 +854,8 @@ html[class*="lang-"] td,html[class*="lang-"] th,html[class*="lang-"] p,html[clas
  .hig{order:4}
 }
 @media (min-width:1381px){html[class*="lang-"] .nav>li>a{font-size:.88rem;padding-left:.6rem;padding-right:.6rem}html[class*="lang-"] .lx-head .langbtn .cur{display:inline}html[class*="lang-"] .lx-head .langbtn .code{display:none}}
+/* Translated: three-up tiles stack earlier so longer words are never clipped */
+@media (max-width:1100px){html[class*="lang-"] .lp-tiles .grid3{grid-template-columns:1fr}html[class*="lang-"] .tile{border-right:0;border-bottom:1px solid var(--line)}}
+html[dir=rtl] .mgd{direction:ltr;justify-content:center}
+html[dir=rtl] .fbot>span:first-child{unicode-bidi:plaintext}
+a[href^="tel:"] span.notranslate{display:inline-block;margin:0 .3em}
