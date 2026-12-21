@@ -919,3 +919,11 @@ html.has-tl td::before{content:none!important}
   html.has-tl td:first-child>.tl{display:none}
 }
 html.lang-ur.has-tl td>.tl,html.lang-ar.has-tl td>.tl{font-family:"Noto Naskh Arabic",var(--sans)!important;font-size:.8rem}
+/* Language menu stays on screen: opens inwards in right-to-left, scrolls on short (sideways) phones */
+.langmenu{max-height:calc(100vh - var(--lt,110px) - 8px);max-height:calc(100dvh - var(--lt,110px) - 8px);overflow-y:auto;overscroll-behavior:contain}
+@media (min-width:641px){html[dir=rtl] .lx-head .langmenu{left:0;right:auto}}
+/* Long translated words wrap instead of pushing small phones sideways */
+html[class*="lang-"] main :is(strong,b,a,span){overflow-wrap:anywhere}
+html[class*="lang-"] main .t{min-width:0}
+@media (max-width:1180px){html[class*="lang-"] .nav a{white-space:normal!important;overflow-wrap:anywhere}}
+body:has(.nav.open) .wa,body:has(.nav.open) .totop{display:none}
