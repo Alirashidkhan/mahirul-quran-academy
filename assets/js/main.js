@@ -107,6 +107,27 @@
   document.querySelectorAll('main td,main th,main li,main p,main em,main b,main span,main strong,main small,main i,.site-f span,.site-f small').forEach(function (e) { if (!e.children.length && /^\s*[0-9][0-9\s.,:%+\-\u2013\/]*\s*$/.test(e.textContent)) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); } });
 
   var current = cookieLang();
+  if (current !== 'en') {
+    /* Stacked-table labels drawn by CSS cannot be translated: put them in the page as real text */
+    document.querySelectorAll('td[data-label]').forEach(function (td) {
+      var value = document.createElement('div'); value.className = 'tv';
+      while (td.firstChild) value.appendChild(td.firstChild);
+      var label = document.createElement('span'); label.className = 'tl'; label.textContent = td.getAttribute('data-label');
+      td.appendChild(label); td.appendChild(value);
+    });
+    document.documentElement.classList.add('has-tl');
+    /* Phone numbers written inside sentences must not be reordered in right-to-left text */
+    var pw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), found = [];
+    while (pw.nextNode()) { var pn = pw.currentNode; if (/\+91[\s\d]{10,}\d/.test(pn.nodeValue) && !pn.parentNode.closest('.notranslate,script,style')) found.push(pn); }
+    found.forEach(function (n) {
+      var frag = document.createDocumentFragment();
+      n.nodeValue.split(/(\+91[\s\d]{10,}\d)/).forEach(function (part, i) {
+        if (i % 2 === 0) { frag.appendChild(document.createTextNode(part)); return; }
+        var num = document.createElement('mq-n'); num.className = 'notranslate'; num.setAttribute('translate', 'no'); num.setAttribute('dir', 'ltr'); num.textContent = part; frag.appendChild(num);
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
   /* Terms Google gets wrong in Arabic-script languages ('Dawra' came out as 'dua'): supply the correct word */
   var TERMS = { ar: { Dawra: 'الدورة' }, ur: { Dawra: 'دورہ' } }[current];
   /* 'huffaz' is mistranslated in every language: give the translator plain English */
@@ -114,8 +135,13 @@
     var hw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (hw.nextNode()) { var hn = hw.currentNode; if (/\bhuffaz\b/i.test(hn.nodeValue)) hn.nodeValue = hn.nodeValue.replace(/\bhuffaz\b/gi, "students who have memorised the Qur'an"); }
   }
+  /* Inside sentences Google leaves 'Hifz' in Latin letters: give it plain English to translate */
+  if (current === 'ar' || current === 'ur') {
+    var fw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (fw.nextNode()) { var fn = fw.currentNode; if (fn.nodeValue.trim() !== 'Hifz' && /\bHifz\b/.test(fn.nodeValue) && !fn.parentNode.closest('.notranslate,script,style')) fn.nodeValue = fn.nodeValue.replace(/\bHifz\b/g, "Qur'an memorisation"); }
+  }
   /* Short labels Google words badly */
-  var WORDS = { ar: { Hifz: 'الحفظ', About: 'من نحن', Events: 'الفعاليات' }, ur: { Hifz: 'حفظ', About: 'ہمارے بارے میں', Events: 'تقریبات', 'Apply now': 'ابھی درخواست دیں', Contact: 'رابطہ' } }[current];
+  var WORDS = { ar: { Marks: 'الدرجات', Hifz: 'الحفظ', About: 'من نحن', Events: 'الفعاليات' }, ur: { Marks: 'نمبر', Hifz: 'حفظ', About: 'ہمارے بارے میں', Events: 'تقریبات', 'Apply now': 'ابھی درخواست دیں', Contact: 'رابطہ' } }[current];
   if (TERMS) {
     var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [];
     while (walk.nextNode()) { var n = walk.currentNode; var key = n.nodeValue.trim(); if (WORDS.hasOwnProperty(key) && !n.parentNode.closest('.notranslate')) { n.nodeValue = n.nodeValue.replace(key, WORDS[key]); n.parentNode.classList.add('notranslate', 'term'); n.parentNode.setAttribute('translate', 'no'); } if (/\bDawra\b/.test(n.nodeValue) && !n.parentNode.closest('.notranslate,script,style')) nodes.push(n); }
@@ -126,7 +152,7 @@
       var frag = document.createDocumentFragment();
       n.nodeValue.split(/\b(Dawra)\b/).forEach(function (part) {
         if (!TERMS[part]) { frag.appendChild(document.createTextNode(part)); return; }
-        var s = document.createElement('span'); s.className = 'notranslate term'; s.setAttribute('translate', 'no'); s.textContent = TERMS[part]; frag.appendChild(s);
+        var s = document.createElement('mq-t'); s.className = 'notranslate'; s.setAttribute('translate', 'no'); s.textContent = TERMS[part]; frag.appendChild(s);
       });
       n.parentNode.replaceChild(frag, n);
     });
