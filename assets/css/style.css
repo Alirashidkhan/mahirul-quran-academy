@@ -1012,3 +1012,11 @@ body.af ol.process span{color:#1f2430;font-size:.98rem;font-weight:500}
 @keyframes vtOut{to{opacity:0}}
 @keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
 @media print{.rv{opacity:1!important}}
+
+/* Al Fitrah: the complete logo carries small lettering, so give it real size in the header and top switch */
+.bsw img.af-full{width:60px;height:42px}
+body.af .brand img.af-full{width:140px;height:98px;flex:none}
+body.af section[id]{scroll-margin-top:112px}
+@media (max-width:1180px){body.af .brand img.af-full{width:120px;height:84px}}
+@media (max-width:600px){.bsw img.af-full{width:52px;height:36px}body.af .brand img.af-full{width:100px;height:70px}body.af .brand b{font-size:.78rem}}
+@media (max-width:340px){body.af .brand img.af-full{width:110px;height:77px}body.af .brand span{display:none}}
