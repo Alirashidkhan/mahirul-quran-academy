@@ -971,7 +971,7 @@ body.af section[id]{scroll-margin-top:90px}
 .site-f .fbrand img.af-full{width:115px;height:80px;background:#fff;border-radius:6px;padding:2px;object-fit:contain}
 body.af .brand b{color:#1b1f63}
 @media (max-width:560px){.bsw a{gap:.3rem;font-size:.74rem;border-radius:8px}.bsw img.af-full{width:39px;height:27px}}
-@media (max-width:480px){.brand img.af-full{width:60px;height:42px}body.af .brand b{font-size:.82rem;line-height:1.15}body.af .brand small{display:none}body.af .hig{display:none}}
+@media (max-width:480px){.brand img.af-full{width:60px;height:42px}body.af .brand b{font-size:.82rem;line-height:1.15}body.af .brand small{display:none}}
 @media (max-width:600px){body.af .hbar{gap:.5rem}body.af .brand{flex:1 1 0;min-width:0;gap:.5rem}body.af .brand span{min-width:0}body.af .brand b{white-space:normal;font-size:.88rem;line-height:1.2}body.af .brand small{display:none}body.af .brand img.af-full{flex:none}}
 @media (max-width:360px){body.af .brand img.af-full{width:50px;height:35px}body.af .brand b{font-size:.78rem}}
 .af-band{--g700:#2e3192;--g900:#1b1f63;--gold:#0783b8;--gold-b:#19b5ee;background:#eaf7fd;border-bottom:4px solid #19b5ee}
@@ -989,3 +989,7 @@ body.af ol.process li:nth-child(4){--c:#12805c}
 body.af ol.process li::before{color:var(--c,#0783b8);font-size:1.7rem;font-weight:700}
 body.af ol.process b{color:#14174a;font-size:1.25rem}
 body.af ol.process span{color:#1f2430;font-size:.98rem;font-weight:500}
+/* Al Fitrah keeps its Instagram icon in the phone header */
+@media (max-width:480px){body.af .hbar{gap:.35rem}body.af .brand{gap:.4rem}body.af .brand img.af-full{width:52px;height:36px}body.af .brand b{font-size:.8rem}}
+@media (max-width:360px){body.af .brand img.af-full{width:40px;height:28px}body.af .brand b{font-size:.72rem}}
+@media (max-width:340px){body.af .hig{display:inline-flex;width:38px;height:38px}body.af .hbar{gap:.25rem}body.af .burger{width:38px;height:38px}body.af .lx-head .langbtn{width:38px;height:38px;min-width:0;padding:0}}
