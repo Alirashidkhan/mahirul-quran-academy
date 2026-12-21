@@ -300,7 +300,7 @@
       if (/^(SCRIPT|STYLE|BR)$/.test(el.tagName)) return;
       if (el.matches('.wrap,.layout,.content') || (el.matches('section') && el.querySelector(':scope > .wrap'))) { collect(el); return; }
       if (el.matches('.toc')) return;
-      if (el.matches(GROUPS) && el.children.length > 1) { [].forEach.call(el.children, function (c, i) { found.push([c, Math.min(i, 5) * 0.08]); }); return; }
+      if (el.matches(GROUPS) && el.children.length > 1) { [].forEach.call(el.children, function (c, i) { found.push([c, Math.min(i, 3) * 0.04]); }); return; }
       if (el.matches('section.block')) { collect(el); return; }
       found.push([el, 0]);
     });
@@ -317,7 +317,7 @@
   }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) show(en.target); });
-  }, { rootMargin: '0px 0px -30px 0px' });
+  }, { rootMargin: '0px 0px 60px 0px' });
   /* Safety net: a fast fling or a jump link can skip past a block before the observer sees it */
   var wait = 0;
   window.addEventListener('scroll', function () {
@@ -327,9 +327,9 @@
       [].forEach.call(document.querySelectorAll('.rv:not(.rv-in)'), function (el) {
         var r = el.getBoundingClientRect();
         if (r.bottom <= 0) { io.unobserve(el); el.classList.remove('rv'); }
-        else if (r.top < window.innerHeight - 30) show(el);
+        else if (r.top < window.innerHeight) show(el);
       });
-    }, 150);
+    }, 60);
   }, { passive: true });
   var fold = window.innerHeight;
   found.filter(function (f) { return f[0].getBoundingClientRect().top > fold; }).forEach(function (f) {
