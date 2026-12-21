@@ -61,7 +61,7 @@
   var NAMES = { en: ['English', 'EN'], ar: ['العربية', 'AR'], ur: ['اردو', 'UR'], ml: ['മലയാളം', 'ML'], kn: ['ಕನ್ನಡ', 'KN'] };
   var FONTS = {
     ar: 'Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Arabic:wght@400;600',
-    ur: 'Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600',
+    ur: 'Noto+Naskh+Arabic:wght@400;500;600;700',
     ml: 'Noto+Sans+Malayalam:wght@400;600&family=Noto+Serif+Malayalam:wght@500;700',
     kn: 'Noto+Sans+Kannada:wght@400;600&family=Noto+Serif+Kannada:wght@500;700'
   };
@@ -109,9 +109,19 @@
   var current = cookieLang();
   /* Terms Google gets wrong in Arabic-script languages ('Dawra' came out as 'dua'): supply the correct word */
   var TERMS = { ar: { Dawra: 'الدورة' }, ur: { Dawra: 'دورہ' } }[current];
+  /* 'huffaz' is mistranslated in every language: give the translator plain English */
+  if (current !== 'en') {
+    var hw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (hw.nextNode()) { var hn = hw.currentNode; if (/\bhuffaz\b/i.test(hn.nodeValue)) hn.nodeValue = hn.nodeValue.replace(/\bhuffaz\b/gi, "students who have memorised the Qur'an"); }
+  }
+  /* Short labels Google words badly */
+  var WORDS = { ar: { Hifz: 'الحفظ', About: 'من نحن', Events: 'الفعاليات' }, ur: { Hifz: 'حفظ', About: 'ہمارے بارے میں', Events: 'تقریبات', 'Apply now': 'ابھی درخواست دیں', Contact: 'رابطہ' } }[current];
   if (TERMS) {
     var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [];
-    while (walk.nextNode()) { var n = walk.currentNode; if (n.nodeValue.trim() === 'Hifz') n.nodeValue = n.nodeValue.replace('Hifz', current === 'ar' ? 'الحفظ' : 'حفظ'); if (/\bDawra\b/.test(n.nodeValue) && !n.parentNode.closest('.notranslate,script,style')) nodes.push(n); }
+    while (walk.nextNode()) { var n = walk.currentNode; var key = n.nodeValue.trim(); if (WORDS.hasOwnProperty(key) && !n.parentNode.closest('.notranslate')) { n.nodeValue = n.nodeValue.replace(key, WORDS[key]); n.parentNode.classList.add('notranslate', 'term'); n.parentNode.setAttribute('translate', 'no'); } if (/\bDawra\b/.test(n.nodeValue) && !n.parentNode.closest('.notranslate,script,style')) nodes.push(n); }
+    /* arrows point the reading direction */
+    var aw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (aw.nextNode()) { var an = aw.currentNode; if (/[\u2190\u2192]/.test(an.nodeValue)) an.nodeValue = an.nodeValue.replace(/[\u2190\u2192]/g, function (ch) { return ch === '\u2192' ? '\u2190' : '\u2192'; }); }
     nodes.forEach(function (n) {
       var frag = document.createDocumentFragment();
       n.nodeValue.split(/\b(Dawra)\b/).forEach(function (part) {
