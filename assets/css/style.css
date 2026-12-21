@@ -945,7 +945,7 @@ body.af{--g900:#1b1f63;--g800:#22277a;--g700:#2e3192;--g600:#3b40b0;--g100:#e3ee
 body.af .util,body.af .site-f{background:#1b1f63;color:#d6dcf5}
 body.af .site-f a{color:#d6dcf5}
 body.af .lp.dk{background:#1b1f63}
-body.af .lp.dk p,body.af .lp.dk .process span{color:#cfd6f3}
+body.af .lp.dk .lp-sh p{color:#eef1ff}
 body.af .btn.gold{background:#d62027;border-color:#d62027;color:#fff}
 body.af .btn.gold:hover{background:#ab171d;border-color:#ab171d;color:#fff}
 body.af .nav li.apply a{background:#d62027;border-color:#d62027;color:#fff}
@@ -980,3 +980,12 @@ body.af .brand b{color:#1b1f63}
 .af-band-logo img{width:100%;height:auto}
 .af-band h2{color:#1b1f63}
 @media (max-width:760px){.af-band .wrap{grid-template-columns:1fr;gap:1.2rem}.af-band-logo{max-width:340px;margin-inline:auto}}
+/* Al Fitrah step cards: strong, readable colours */
+body.af ol.process{gap:.8rem;background:none;border:0}
+body.af ol.process li{background:#fff;border:0;border-top:6px solid var(--c,#0783b8);border-radius:10px;padding:1.1rem 1.2rem 1.2rem}
+body.af ol.process li:nth-child(2){--c:#d62027}
+body.af ol.process li:nth-child(3){--c:#2e3192}
+body.af ol.process li:nth-child(4){--c:#12805c}
+body.af ol.process li::before{color:var(--c,#0783b8);font-size:1.7rem;font-weight:700}
+body.af ol.process b{color:#14174a;font-size:1.25rem}
+body.af ol.process span{color:#1f2430;font-size:.98rem;font-weight:500}
