@@ -927,3 +927,56 @@ html[class*="lang-"] main :is(strong,b,a,span){overflow-wrap:anywhere}
 html[class*="lang-"] main .t{min-width:0}
 @media (max-width:1180px){html[class*="lang-"] .nav a{white-space:normal!important;overflow-wrap:anywhere}}
 body:has(.nav.open) .wa,body:has(.nav.open) .totop{display:none}
+
+/* ===== Institution switch (Mahirul Qur'an | Al Fitrah) ===== */
+.bsw{background:#fff;border-bottom:1px solid var(--line)}
+.bsw .wrap{display:flex;gap:.25rem;justify-content:center;padding:.25rem 0}
+.bsw a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:36px;padding:.2rem 1.1rem;border-radius:99px;font:600 .82rem/1.2 var(--sans);color:#475149;text-decoration:none!important;text-align:center}
+.bsw img{width:22px;height:22px;object-fit:contain;flex:none}
+.bsw i{font-style:normal}
+.bsw a[aria-current]{background:#08371f;color:#fff}
+.bsw a[aria-current] img{background:#fff;border-radius:50%}
+.bsw a.bsw-af[aria-current]{background:#262a7c}
+@media (max-width:560px){.bsw a{flex:1;padding:.2rem .5rem;font-size:.78rem}.bsw i{display:none}}
+@media print{.bsw{display:none}}
+
+/* ===== Al Fitrah page: its own colours ===== */
+body.af{--g900:#1b1f63;--g800:#22277a;--g700:#2e3192;--g600:#3b40b0;--g100:#e3eefa;--g50:#f0f7fd;--gold:#0783b8;--gold-b:#19b5ee;--gold-b2:#7fd8fa;--gold-l:#cdeefc;--line-d:#b9c3d8}
+body.af .util,body.af .site-f{background:#1b1f63;color:#d6dcf5}
+body.af .site-f a{color:#d6dcf5}
+body.af .lp.dk{background:#1b1f63}
+body.af .lp.dk p,body.af .lp.dk .process span{color:#cfd6f3}
+body.af .btn.gold{background:#d62027;border-color:#d62027;color:#fff}
+body.af .btn.gold:hover{background:#ab171d;border-color:#ab171d;color:#fff}
+body.af .nav li.apply a{background:#d62027;border-color:#d62027;color:#fff}
+.af-hero{background:linear-gradient(180deg,#eaf7fd,#fff);padding:3rem 0 2.6rem;border-bottom:4px solid #19b5ee}
+.af-hero .wrap,.af-facts ul{display:grid;gap:2rem}
+.af-hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
+.af-hero .kicker{display:block;font:600 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#d62027;margin-bottom:.6rem}
+.af-hero h1{font-size:clamp(2rem,4.4vw,3.2rem);color:#1b1f63}
+.af-tag{font:600 1.2rem/1.4 var(--serif);color:#0783b8}
+.af-logo{background:#fff;border:1px solid #dbe5f3;border-radius:18px;padding:1.4rem;box-shadow:0 20px 45px rgba(27,31,99,.1)}
+.af-logo img{width:100%;height:auto}
+.af-facts{background:#2e3192;color:#fff;padding:1.1rem 0}
+.af-facts ul{grid-template-columns:repeat(4,1fr);list-style:none;margin:0;padding:0;text-align:center}
+.af-facts li{margin:0}
+.af-facts b{display:block;font:600 1.15rem var(--serif)}
+.af-facts span{font-size:.8rem;color:#cfd6f3}
+body.af section[id]{scroll-margin-top:90px}
+@media (max-width:820px){.af-hero{padding:2rem 0}.af-hero .wrap{grid-template-columns:1fr}.af-facts ul{grid-template-columns:repeat(2,1fr);gap:1rem}}
+/* Complete Al Fitrah logo wherever it appears */
+.bsw img.af-full{width:46px;height:32px;background:#fff;border-radius:4px}
+.bsw a[aria-current] img.af-full{border-radius:4px;padding:1px}
+.brand img.af-full{width:92px;height:64px}
+.site-f .fbrand img.af-full{width:115px;height:80px;background:#fff;border-radius:6px;padding:2px;object-fit:contain}
+body.af .brand b{color:#1b1f63}
+@media (max-width:560px){.bsw a{gap:.3rem;font-size:.74rem;border-radius:8px}.bsw img.af-full{width:39px;height:27px}}
+@media (max-width:480px){.brand img.af-full{width:60px;height:42px}body.af .brand b{font-size:.82rem;line-height:1.15}body.af .brand small{display:none}body.af .hig{display:none}}
+@media (max-width:600px){body.af .hbar{gap:.5rem}body.af .brand{flex:1 1 0;min-width:0;gap:.5rem}body.af .brand span{min-width:0}body.af .brand b{white-space:normal;font-size:.88rem;line-height:1.2}body.af .brand small{display:none}body.af .brand img.af-full{flex:none}}
+@media (max-width:360px){body.af .brand img.af-full{width:50px;height:35px}body.af .brand b{font-size:.78rem}}
+.af-band{--g700:#2e3192;--g900:#1b1f63;--gold:#0783b8;--gold-b:#19b5ee;background:#eaf7fd;border-bottom:4px solid #19b5ee}
+.af-band .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:2.5rem;align-items:center}
+.af-band-logo{display:block;background:#fff;border-radius:16px;padding:1rem;border:1px solid #dbe5f3}
+.af-band-logo img{width:100%;height:auto}
+.af-band h2{color:#1b1f63}
+@media (max-width:760px){.af-band .wrap{grid-template-columns:1fr;gap:1.2rem}.af-band-logo{max-width:340px;margin-inline:auto}}
