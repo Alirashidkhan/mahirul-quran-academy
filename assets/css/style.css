@@ -993,3 +993,24 @@ body.af ol.process span{color:#1f2430;font-size:.98rem;font-weight:500}
 @media (max-width:480px){body.af .hbar{gap:.35rem}body.af .brand{gap:.4rem}body.af .brand img.af-full{width:52px;height:36px}body.af .brand b{font-size:.8rem}}
 @media (max-width:360px){body.af .brand img.af-full{width:40px;height:28px}body.af .brand b{font-size:.72rem}}
 @media (max-width:340px){body.af .hig{display:inline-flex;width:38px;height:38px}body.af .hbar{gap:.25rem}body.af .burger{width:38px;height:38px}body.af .lx-head .langbtn{width:38px;height:38px;min-width:0;padding:0}}
+
+/* Motion: page transitions, entrance and scroll reveals. Only opacity and transform, so nothing reflows. */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @view-transition{navigation:auto}
+  header.site-h{view-transition-name:site-header}
+  ::view-transition-old(root){animation:vtOut .18s ease both}
+  ::view-transition-new(root){animation:vtIn .36s .08s cubic-bezier(.2,.7,.2,1) both}
+  main>:first-child .wrap>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}
+  main>:first-child .wrap>:nth-child(2){animation-delay:.08s}
+  main>:first-child .wrap>:nth-child(3){animation-delay:.16s}
+  main>:first-child .wrap>:nth-child(n+4){animation-delay:.24s}
+  .rv{opacity:0}
+  .rv.rv-in{animation:rise .6s var(--rvd,0s) cubic-bezier(.2,.7,.2,1) both}
+  .langmenu:not([hidden]),.nav.open{animation:drop .22s ease both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(14px)}}
+@media print{.rv{opacity:1!important}}
