@@ -55,12 +55,13 @@
   document.querySelectorAll('[data-year]').forEach(function (n) { n.textContent = new Date().getFullYear(); });
 })();
 
-/* Language switcher: Arabic, Malayalam, Kannada via automatic translation */
+/* Language switcher: Arabic, Urdu, Malayalam, Kannada via automatic translation */
 (function () {
   'use strict';
-  var NAMES = { en: ['English', 'EN'], ar: ['العربية', 'AR'], ml: ['മലയാളം', 'ML'], kn: ['ಕನ್ನಡ', 'KN'] };
+  var NAMES = { en: ['English', 'EN'], ar: ['العربية', 'AR'], ur: ['اردو', 'UR'], ml: ['മലയാളം', 'ML'], kn: ['ಕನ್ನಡ', 'KN'] };
   var FONTS = {
     ar: 'Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Arabic:wght@400;600',
+    ur: 'Noto+Naskh+Arabic:wght@400;600;700',
     ml: 'Noto+Sans+Malayalam:wght@400;600&family=Noto+Serif+Malayalam:wght@500;700',
     kn: 'Noto+Sans+Kannada:wght@400;600&family=Noto+Serif+Kannada:wght@500;700'
   };
@@ -80,10 +81,11 @@
     if (lang === 'en') { h.setAttribute('dir', 'ltr'); return; }
     h.classList.add('lang-' + lang);
     h.setAttribute('dir', 'ltr');
-    if (lang === 'ar') {
-      /* flip to right-to-left only once the translation has really been applied, never on English text */
-      var flip = function () { if (/\btranslated-rtl\b/.test(h.className)) h.setAttribute('dir', 'rtl'); };
-      new MutationObserver(flip).observe(h, { attributes: true, attributeFilter: ['class'] }); flip();
+    if (lang === 'ar' || lang === 'ur') {
+      /* flip to right-to-left only once translated text is really on the page (Google's <font> wrappers), never on English */
+      var mo, flip = function () { if (/\btranslated-rtl\b/.test(h.className) && document.querySelector('main font')) { h.setAttribute('dir', 'rtl'); mo.disconnect(); } };
+      mo = new MutationObserver(flip);
+      mo.observe(h, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true }); flip();
     }
     var f = document.createElement('link');
     f.rel = 'stylesheet';
@@ -105,6 +107,20 @@
   document.querySelectorAll('main td,main th,main li,main p,main em,main b,main span,main strong,main small,main i,.site-f span,.site-f small').forEach(function (e) { if (!e.children.length && /^\s*[0-9][0-9\s.,:%+\-\u2013\/]*\s*$/.test(e.textContent)) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); } });
 
   var current = cookieLang();
+  /* Terms Google gets wrong in Arabic-script languages ('Dawra' came out as 'dua'): supply the correct word */
+  var TERMS = { ar: { Dawra: 'الدورة' }, ur: { Dawra: 'دورہ' } }[current];
+  if (TERMS) {
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) { var n = walk.currentNode; if (n.nodeValue.trim() === 'Hifz') n.nodeValue = n.nodeValue.replace('Hifz', current === 'ar' ? 'الحفظ' : 'حفظ'); if (/\bDawra\b/.test(n.nodeValue) && !n.parentNode.closest('.notranslate,script,style')) nodes.push(n); }
+    nodes.forEach(function (n) {
+      var frag = document.createDocumentFragment();
+      n.nodeValue.split(/\b(Dawra)\b/).forEach(function (part) {
+        if (!TERMS[part]) { frag.appendChild(document.createTextNode(part)); return; }
+        var s = document.createElement('span'); s.className = 'notranslate term'; s.setAttribute('translate', 'no'); s.textContent = TERMS[part]; frag.appendChild(s);
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
   var boxes = document.querySelectorAll('.langx');
   function closeAll(except) {
     boxes.forEach(function (b) {
@@ -158,7 +174,7 @@
     box.id = 'google_translate_element';
     document.body.appendChild(box);
     window.googleTranslateElementInit = function () {
-      new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'ar,ml,kn', autoDisplay: false }, 'google_translate_element');
+      new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'ar,ur,ml,kn', autoDisplay: false }, 'google_translate_element');
     };
     var tries = 0;
     (function load() {
