@@ -92,7 +92,9 @@
     f.href = 'https://fonts.googleapis.com/css2?family=' + FONTS[lang] + '&display=swap';
     document.head.appendChild(f);
   }
-  document.querySelectorAll('.brand,.fbrand,.mgd,[lang="ar"],.ar,.bism,a[href*="instagram.com"],a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me"] .num,.util a[href*="wa.me"]').forEach(function (e) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); });
+  document.querySelectorAll('.brand,.fbrand,.mgd,[lang="ar"],.ar,.bism,a[href*="instagram.com"]:not(.btn),a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me"] .num,.util a[href*="wa.me"]').forEach(function (e) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); });
+  /* Instagram buttons translate, the @handle inside them does not */
+  document.querySelectorAll('a.btn[href*="instagram.com"]').forEach(function (a) { a.innerHTML = a.innerHTML.replace(/(>|^)([^<>@]*?)\s*(@[\w.]+)/, '$1$2<span class="notranslate igh" translate="no">$3</span>'); });
   /* Phone numbers stay Latin and untranslated, but the words around them (e.g. 'Call') translate */
   document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
     var t = a.textContent.trim();
