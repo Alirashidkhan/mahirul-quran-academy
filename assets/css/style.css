@@ -870,9 +870,30 @@ a[href^="tel:"] span.notranslate{display:inline-block;margin:0 .3em}
 html.lang-ur .langmenu [lang="ur"],.langmenu [lang="ur"] b{font-family:'Noto Naskh Arabic',sans-serif}
 
 /* Arabic view: the whole page in the Madinah Mushaf face. Digits and punctuation are excluded because this font draws them as ornaments. */
-@font-face{font-family:"MQ Hafs Text";src:url(../fonts/UthmanicHafs1Ver18.woff2) format("woff2");font-display:swap;unicode-range:U+0621-065F,U+0670-06D3,U+06D6-06ED,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"MQ Hafs Text";src:url(../fonts/UthmanicHafs1Ver18.woff2) format("woff2");font-display:swap;unicode-range:U+0621-063A,U+0640-0655,U+0670-0671}
 html.lang-ar body,html.lang-ar body *:not(svg):not(.notranslate):not(.ar),html.lang-ar .util *,html.lang-ar .brand small,html.lang-ar .brand b:lang(ar){font-family:"MQ Hafs Text","Noto Naskh Arabic",var(--sans)!important}
 html.lang-ar{font-synthesis-weight:none}
 html.lang-ar body{line-height:1.85}
 html.lang-ar .nav a,html.lang-ar .btn{font-size:1rem}
 .term{margin-inline:.2em}
+
+/* Header fitting: main.js adds these steps only while the menu does not fit, so nothing is ever covered */
+@media (min-width:1181px){
+  .site-h.fit1 .nav>li>a{font-size:.8rem!important;padding-left:.45rem!important;padding-right:.45rem!important}
+  .site-h.fit1 .hbar{gap:.6rem}
+  .site-h.fit1 .lx-head{margin-inline-start:.4rem}
+  .site-h.fit1 .lx-head .langbtn .cur{display:none!important}
+  .site-h.fit1 .lx-head .langbtn .code{display:inline!important}
+  .site-h.fit2 .nav>li.login,.site-h.fit2 .hig{display:none!important}
+  .site-h.fit3 .brand small{display:none!important}
+  .site-h.fit3 .nav>li>a{font-size:.76rem!important;padding-left:.3rem!important;padding-right:.3rem!important}
+  .site-h.fit4 .hbar{flex-wrap:wrap!important;row-gap:0}
+  .site-h.fit4 .brand{margin-inline-end:auto}
+  .site-h.fit4 .nav{order:5!important;flex:1 0 100%!important;justify-content:center;margin:0!important;border-top:1px solid var(--line)}
+  .site-h.fit4 .nav>li>a{padding-top:.6rem!important;padding-bottom:.6rem!important}
+}
+
+/* Urdu: the Mushaf font draws Urdu letters as ornaments, so Urdu uses Amiri, a Mushaf-style Naskh that has them */
+html.lang-ur body,html.lang-ur body *:not(svg):not(.notranslate):not(.ar),html.lang-ur .util *{font-family:"Amiri","Noto Naskh Arabic",var(--sans)!important}
+html.lang-ur body{line-height:1.85}
+html.lang-ur .nav a,html.lang-ur .btn{font-size:1rem}

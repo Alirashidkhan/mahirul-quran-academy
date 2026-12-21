@@ -61,7 +61,7 @@
   var NAMES = { en: ['English', 'EN'], ar: ['العربية', 'AR'], ur: ['اردو', 'UR'], ml: ['മലയാളം', 'ML'], kn: ['ಕನ್ನಡ', 'KN'] };
   var FONTS = {
     ar: 'Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Arabic:wght@400;600',
-    ur: 'Noto+Naskh+Arabic:wght@400;600;700',
+    ur: 'Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600',
     ml: 'Noto+Sans+Malayalam:wght@400;600&family=Noto+Serif+Malayalam:wght@500;700',
     kn: 'Noto+Sans+Kannada:wght@400;600&family=Noto+Serif+Kannada:wght@500;700'
   };
@@ -222,4 +222,33 @@
       return '<div class="it"><div class="d"><b>' + a.getDate() + '</b><span>' + M[a.getMonth()] + '</span></div><div class="t"><strong>' + e[2] + '</strong><small>' + range + live + '</small><span class="tag ' + e[3] + '">' + e[3] + '</span></div></div>';
     }).join('');
   }
+})();
+
+/* Keep the desktop header fitting in every language: translated menu labels vary a lot in width */
+(function () {
+  'use strict';
+  var head = document.querySelector('header.site-h'), bar = head && head.querySelector('.hbar'), nav = document.getElementById('nav');
+  if (!bar || !nav) return;
+  var STEPS = ['fit1', 'fit2', 'fit3', 'fit4'], queued = false;
+  function collides() {
+    var boxes = [].slice.call(bar.querySelectorAll(':scope > .brand, :scope > .nav > li, :scope > .lx-head, :scope > .hig')).map(function (e) { return e.getBoundingClientRect(); }).filter(function (r) { return r.width; });
+    var edge = bar.getBoundingClientRect();
+    return boxes.some(function (a, i) {
+      if (a.left < edge.left - 1 || a.right > edge.right + 1) return true;
+      return boxes.some(function (b, j) { return j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1; });
+    });
+  }
+  function fit() {
+    queued = false;
+    STEPS.forEach(function (s) { head.classList.remove(s); });
+    if (window.innerWidth <= 1180) return;
+    for (var i = 0; i < STEPS.length && collides(); i++) head.classList.add(STEPS[i]);
+  }
+  function queue() { if (!queued) { queued = true; setTimeout(fit, 60); } }
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  if (document.fonts) { document.fonts.ready.then(queue); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', queue); }
+  new MutationObserver(queue).observe(bar, { childList: true, subtree: true, characterData: true });
+  new MutationObserver(queue).observe(document.documentElement, { attributes: true, attributeFilter: ['dir', 'class'] });
+  fit();
 })();
