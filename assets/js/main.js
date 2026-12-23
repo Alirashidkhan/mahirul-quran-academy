@@ -217,7 +217,7 @@
     var tries = 0;
     function startGoogle() { if (startGoogle.d) return; startGoogle.d = 1; load(); }
     /* our own translations first, then the automatic translator handles whatever is left */
-    var ts = document.createElement('script'); ts.src = 'assets/js/i18n.js?v=4'; ts.onload = ts.onerror = startGoogle; document.head.appendChild(ts);
+    var ts = document.createElement('script'); ts.src = 'assets/js/i18n.' + (document.cookie.match(/googtrans=\/[a-z-]+\/(ar|ur|ml|kn)/) || [0, 'ar'])[1] + '.js?v=' + (document.querySelector('meta[name="build"]') || {}).content; ts.onload = ts.onerror = startGoogle; document.head.appendChild(ts);
     setTimeout(startGoogle, 2500);
     function load() {
       var s = document.createElement('script');
@@ -252,21 +252,33 @@
   var up = document.getElementById('upcoming');
   if (up) {
     var ev = []; try { ev = JSON.parse(up.getAttribute('data-events')); } catch (e) {}
-    var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     var shown = '';
+    // Wording and month names in the visitor's language
+    var lm = document.cookie.match(/(?:^|;\s*)googtrans=\/[a-z-]+\/([a-z-]+)/i), lc = lm && /^(ar|ur|ml|kn)$/.test(lm[1]) ? lm[1] : 'en';
+    var W = { en: ['Today', 'Happening now', 'ends today'], ar: ['اليوم', 'جارٍ الآن', 'ينتهي اليوم'], ur: ['آج', 'ابھی جاری ہے', 'آج آخری دن'], ml: ['ഇന്ന്', 'ഇപ്പോൾ നടക്കുന്നു', 'ഇന്ന് അവസാനിക്കും'], kn: ['ಇಂದು', 'ಈಗ ನಡೆಯುತ್ತಿದೆ', 'ಇಂದು ಮುಕ್ತಾಯ'] }[lc];
+    var loc = (lc === 'en' ? 'en-GB' : lc === 'ar' ? 'ar-EG' : lc + '-IN') + '-u-nu-latn';
+    var F = function (o) { return new Intl.DateTimeFormat(loc, o); };
+    var full = F({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), dmy = F({ day: 'numeric', month: 'short', year: 'numeric' }), dm = F({ day: 'numeric', month: 'short' }), mon = F({ month: 'short' });
+    var rel = new Intl.RelativeTimeFormat(loc, { numeric: 'auto' });
+    var NT = ' notranslate" translate="no" data-i18n-done="1';
+    var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
     // Today's date in Bengaluru, wherever the visitor is
     var todayIST = function () { var t = new Date(Date.now() + 19800000); return t.getUTCFullYear() + '-' + (t.getUTCMonth() + 1) + '-' + t.getUTCDate(); };
+    var line = document.createElement('p');
+    line.className = 'upc-today notranslate'; line.setAttribute('translate', 'no'); line.setAttribute('data-i18n-done', '1');
+    up.parentNode.insertBefore(line, up);
     var draw = function () {
     var day = todayIST(); if (day === shown) return; shown = day;
     var now = P(day);
     function P(s) { var a = s.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
     var list = ev.filter(function (e) { return P(e[1]) >= now; }).slice(0, 3);
     var sec = up.closest('section'); if (sec) sec.hidden = !list.length;
+    line.innerHTML = '<b>' + W[0] + '</b> <bdi>' + full.format(now) + '</bdi>';
     up.innerHTML = list.map(function (e) {
-      var a = P(e[0]), b = P(e[1]), same = e[0] === e[1];
-      var range = same ? a.getDate() + ' ' + M[a.getMonth()] + ' ' + a.getFullYear() : a.getDate() + ' ' + M[a.getMonth()] + ' – ' + b.getDate() + ' ' + M[b.getMonth()] + ' ' + b.getFullYear();
-      var live = !same && a <= now && b >= now ? ' · happening now' : '';
-      return '<div class="it"><div class="d"><b>' + a.getDate() + '</b><span>' + M[a.getMonth()] + '</span></div><div class="t"><strong>' + e[2] + '</strong><small>' + range + live + '</small><span class="tag ' + e[3] + '">' + e[3] + '</span></div></div>';
+      var a = P(e[0]), b = P(e[1]), on = a <= now, box = on ? now : a;
+      var range = e[0] === e[1] ? dmy.format(a) : dm.format(a) + ' – ' + dmy.format(b);
+      var when = on ? W[1] + (+b === +now && +a !== +now ? ' · ' + W[2] : '') : cap(rel.format(Math.round((a - now) / 864e5), 'day'));
+      return '<div class="it' + (on ? ' on' : '') + '"><div class="d' + NT + '"><b>' + box.getDate() + '</b><span>' + (on ? W[0] : mon.format(a)) + '</span></div><div class="t"><em class="when' + NT + '">' + when + '</em><strong>' + e[2] + '</strong><small class="' + NT + '"><bdi>' + range + '</bdi></small></div></div>';
     }).join('');
     };
     draw();
@@ -501,4 +513,27 @@
     });
     f.hidden = false; b.remove();
   });
+})();
+
+/* Browsers may hold a saved copy of a page for some minutes. If a newer one is published, fetch it and show it once. */
+(function () {
+  'use strict';
+  var m = document.querySelector('meta[name="build"]'); if (!m || !window.fetch || !/^http/.test(location.protocol)) return;
+  var mine = m.content, busy = false;
+  function check() {
+    if (busy || document.hidden) return; busy = true;
+    fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
+      v = v.trim(); busy = false;
+      if (!/^[a-f0-9]+-[a-f0-9]+$/.test(v) || v === mine) return;
+      if (sessionStorage.getItem('mqv') === v + location.pathname) return;
+      return fetch(location.href.split('#')[0], { cache: 'reload' }).then(function (r) { return r.text(); }).then(function (h) {
+        if (h.indexOf(v) < 0) return;
+        // never interrupt someone who is filling in a form
+        var typing = [].some.call(document.querySelectorAll('input:not([type=hidden]),textarea'), function (i) { return i.value && i.value !== i.defaultValue; });
+        if (typing || document.querySelector('dialog[open]')) return;
+        sessionStorage.setItem('mqv', v + location.pathname); location.reload();
+      });
+    }).catch(function () { busy = false; });
+  }
+  check(); document.addEventListener('visibilitychange', check);
 })();
