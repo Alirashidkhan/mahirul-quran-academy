@@ -92,7 +92,7 @@
     f.href = 'https://fonts.googleapis.com/css2?family=' + FONTS[lang] + '&display=swap';
     document.head.appendChild(f);
   }
-  document.querySelectorAll('.brand,.fbrand,.mgd,[lang="ar"],.ar,.bism,a[href*="instagram.com"]:not(.btn),a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me"] .num,.util a[href*="wa.me"]').forEach(function (e) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); });
+  document.querySelectorAll('.brand,.fbrand,.mgd,.h1a,[lang="ar"],.ar,.bism,a[href*="instagram.com"]:not(.btn),a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me"] .num,.util a[href*="wa.me"]').forEach(function (e) { e.classList.add('notranslate'); e.setAttribute('translate', 'no'); });
   /* Instagram buttons translate, the @handle inside them does not */
   document.querySelectorAll('a.btn[href*="instagram.com"]').forEach(function (a) { a.innerHTML = a.innerHTML.replace(/(>|^)([^<>@]*?)\s*(@[\w.]+)/, '$1$2<span class="notranslate igh" translate="no">$3</span>'); });
   /* Phone numbers stay Latin and untranslated, but the words around them (e.g. 'Call') translate */
@@ -215,14 +215,18 @@
       new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'ar,ur,ml,kn', autoDisplay: false }, 'google_translate_element');
     };
     var tries = 0;
-    (function load() {
+    function startGoogle() { if (startGoogle.d) return; startGoogle.d = 1; load(); }
+    /* our own translations first, then the automatic translator handles whatever is left */
+    var ts = document.createElement('script'); ts.src = 'assets/js/i18n.js?v=2'; ts.onload = ts.onerror = startGoogle; document.head.appendChild(ts);
+    setTimeout(startGoogle, 2500);
+    function load() {
       var s = document.createElement('script');
       s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit' + (tries ? '&r=' + tries : '');
       s.async = true;
       s.onerror = function () { if (tries++ < 3) setTimeout(load, 1500 * tries); };
       document.head.appendChild(s);
       setTimeout(function () { if (!window.google || !google.translate) { if (tries++ < 3) load(); } }, 6000);
-    })();
+    }
   }
 })();
 
@@ -445,4 +449,30 @@
       setInterval(function () { if (seen && Date.now() - idle > 7000) set((cur + 1) % n); }, 3600);
     }
   });
+})();
+
+/* Hijri and Gregorian date in the top bar (Umm al-Qura calendar, as used in Makkah) */
+(function () {
+  'use strict';
+  var wrap = document.querySelector('.util .wrap'), r = wrap && wrap.querySelector('.r');
+  if (!r || !window.Intl || !Intl.DateTimeFormat) return;
+  var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[a-z-]+\/([a-z-]+)/i), lang = m ? m[1] : 'en';
+  var loc = { en: 'en-GB', ar: 'ar', ur: 'ur', ml: 'ml', kn: 'kn' }[lang] || 'en-GB';
+  function fmt(l, o) { try { return new Intl.DateTimeFormat(l, o).format(new Date()); } catch (e) { return ''; } }
+  var g = fmt(loc + '-u-nu-latn', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) || fmt('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  var h = fmt(loc + '-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
+  if (!h || /^\d/.test(h) === false && h === g) return;
+  var s = document.createElement('span');
+  s.className = 'dt notranslate'; s.setAttribute('translate', 'no');
+  s.title = 'Umm al-Qura calendar. The Hijri date can differ by a day from local moon sighting.';
+  var a = document.createElement('bdi'); a.textContent = g;
+  var b = document.createElement('bdi'); b.textContent = h;
+  s.appendChild(a); s.appendChild(document.createTextNode(' \u00b7 ')); s.appendChild(b);
+  wrap.insertBefore(s, r);
+  /* never squeeze the top-bar message: hide the date when there is no room for it */
+  var l = wrap.querySelector('.l');
+  function fit() { s.classList.remove('x'); if (l && s.offsetWidth && l.scrollWidth > l.clientWidth + 1) s.classList.add('x'); }
+  fit(); window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  setTimeout(fit, 1500); document.addEventListener('i18n-ready', fit);
 })();

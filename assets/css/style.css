@@ -941,7 +941,7 @@ body:has(.nav.open) .wa,body:has(.nav.open) .totop{display:none}
 @media print{.bsw{display:none}}
 
 /* ===== Al Fitrah page: its own colours ===== */
-body.af{--g900:#1b1f63;--g800:#22277a;--g700:#2e3192;--g600:#3b40b0;--g100:#e3eefa;--g50:#f0f7fd;--gold:#0783b8;--gold-b:#19b5ee;--gold-b2:#7fd8fa;--gold-l:#cdeefc;--line-d:#b9c3d8}
+body.af{--g900:#1b1f63;--g800:#22277a;--g700:#2e3192;--g600:#3b40b0;--g100:#e3eefa;--g50:#f0f7fd;--gold:#066a96;--gold-b:#19b5ee;--gold-b2:#7fd8fa;--gold-l:#cdeefc;--line-d:#b9c3d8}
 body.af .util,body.af .site-f{background:#1b1f63;color:#d6dcf5}
 body.af .site-f a{color:#d6dcf5}
 body.af .lp.dk{background:#1b1f63}
@@ -974,7 +974,7 @@ body.af .brand b{color:#1b1f63}
 @media (max-width:480px){.brand img.af-full{width:60px;height:42px}body.af .brand b{font-size:.82rem;line-height:1.15}body.af .brand small{display:none}}
 @media (max-width:600px){body.af .hbar{gap:.5rem}body.af .brand{flex:1 1 0;min-width:0;gap:.5rem}body.af .brand span{min-width:0}body.af .brand b{white-space:normal;font-size:.88rem;line-height:1.2}body.af .brand small{display:none}body.af .brand img.af-full{flex:none}}
 @media (max-width:360px){body.af .brand img.af-full{width:50px;height:35px}body.af .brand b{font-size:.78rem}}
-.af-band{--g700:#2e3192;--g900:#1b1f63;--gold:#0783b8;--gold-b:#19b5ee;background:#eaf7fd;border-bottom:4px solid #19b5ee}
+.af-band{--g700:#2e3192;--g900:#1b1f63;--gold:#066a96;--gold-b:#19b5ee;background:#eaf7fd;border-bottom:4px solid #19b5ee}
 .af-band .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:2.5rem;align-items:center}
 .af-band-logo{display:block;background:#fff;border-radius:16px;padding:1rem;border:1px solid #dbe5f3}
 .af-band-logo img{width:100%;height:auto}
@@ -1242,3 +1242,11 @@ body.af .story{color:#d6dcf5;background:radial-gradient(760px 420px at 85% 20%,r
   .story.tabs .story-vis{order:-1;width:min(190px,48vw)}
   .story-vis .sg{font-size:clamp(2.4rem,14vw,3.6rem)}
 }
+
+/* Top-bar date (Gregorian and Hijri): wide screens only */
+.util .dt{display:none;flex:none;white-space:nowrap;font-size:.76rem;letter-spacing:.01em;color:#e7c878;line-height:1}
+@media(min-width:1240px){.util .dt{display:block}}
+
+/* Al Fitrah: small labels meet the 4.5:1 contrast standard */
+body.af .eyebrow,.af-tag{color:#066a96}
+.util .dt.x{display:none!important}
