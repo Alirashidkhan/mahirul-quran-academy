@@ -1686,3 +1686,8 @@ html:not([class*="lang-"]) .statement .big{font-size:clamp(1.5rem,2.7vw,2.35rem)
 @media (max-width:820px){.site-f{padding-bottom:4.6rem}}
 .lp.alt.why+.lp:not(.alt):not(.dk){padding-top:0;border-top:0}
 @media (min-width:641px){:is(.links3,.cells,.g3):has(>:nth-child(2):last-child){grid-template-columns:1fr 1fr}}
+/* calligraphy sits in the flow above the text, so it can never touch a heading in any language */
+.tile::after{position:static;order:-1;align-self:center;margin-bottom:auto;line-height:1.6}
+@media (max-width:820px){.tile,.tile:last-child{min-height:0}.tile::after{font-size:3.7rem;line-height:1.55;margin-bottom:.3rem}}
+@media (min-width:821px){.tile:first-child{padding-inline-end:max(clamp(1.5rem,3.4vw,3.4rem),calc((100vw - 1240px)/2))}}
+@media (max-width:820px){.tile:first-child{padding-inline:1.25rem}}
