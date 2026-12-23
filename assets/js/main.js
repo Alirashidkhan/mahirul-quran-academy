@@ -217,7 +217,7 @@
     var tries = 0;
     function startGoogle() { if (startGoogle.d) return; startGoogle.d = 1; load(); }
     /* our own translations first, then the automatic translator handles whatever is left */
-    var ts = document.createElement('script'); ts.src = 'assets/js/i18n.js?v=2'; ts.onload = ts.onerror = startGoogle; document.head.appendChild(ts);
+    var ts = document.createElement('script'); ts.src = 'assets/js/i18n.js?v=4'; ts.onload = ts.onerror = startGoogle; document.head.appendChild(ts);
     setTimeout(startGoogle, 2500);
     function load() {
       var s = document.createElement('script');
@@ -394,11 +394,12 @@
     var upd = function () {
       busy = false;
       var y = window.pageYOffset || 0;
-      if (fx) fx.classList.toggle('paused', y > hero.offsetHeight);
+      var off = y > (hero._h || (hero._h = hero.offsetHeight)); if (off !== hero._o) { hero._o = off; hero.classList.toggle('hero-off', off); if (fx) fx.classList.toggle('paused', off); }
       if (y > 1000) return;
       if (a) a.style.translate = '0 ' + (y * 0.07).toFixed(1) + 'px';
       if (fx) fx.style.translate = '0 ' + (y * 0.2).toFixed(1) + 'px';
     };
+    window.addEventListener('resize', function () { hero._h = 0; });
     window.addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(upd); } }, { passive: true });
   }
 
@@ -475,4 +476,20 @@
   fit(); window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   setTimeout(fit, 1500); document.addEventListener('i18n-ready', fit);
+})();
+
+/* Instagram is heavy, so its pages load only when a visitor asks for them */
+(function () {
+  'use strict';
+  var b = document.querySelector('[data-igload]'), f = document.querySelector('.igfeed[data-ig]');
+  if (!b || !f) return;
+  b.addEventListener('click', function () {
+    f.getAttribute('data-ig').split('|').forEach(function (u, i) {
+      var box = document.createElement('div'), fr = document.createElement('iframe');
+      box.className = 'igbox'; fr.src = u; fr.title = i ? 'Featured Instagram reel' : 'Instagram profile';
+      fr.setAttribute('scrolling', 'no'); fr.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.appendChild(fr); f.appendChild(box);
+    });
+    f.hidden = false; b.remove();
+  });
 })();
