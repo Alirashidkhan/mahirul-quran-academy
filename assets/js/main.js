@@ -253,16 +253,25 @@
   if (up) {
     var ev = []; try { ev = JSON.parse(up.getAttribute('data-events')); } catch (e) {}
     var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var now = new Date(); now.setHours(0, 0, 0, 0);
+    var shown = '';
+    // Today's date in Bengaluru, wherever the visitor is
+    var todayIST = function () { var t = new Date(Date.now() + 19800000); return t.getUTCFullYear() + '-' + (t.getUTCMonth() + 1) + '-' + t.getUTCDate(); };
+    var draw = function () {
+    var day = todayIST(); if (day === shown) return; shown = day;
+    var now = P(day);
     function P(s) { var a = s.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
     var list = ev.filter(function (e) { return P(e[1]) >= now; }).slice(0, 3);
-    if (!list.length) list = ev.slice(-1);
+    var sec = up.closest('section'); if (sec) sec.hidden = !list.length;
     up.innerHTML = list.map(function (e) {
       var a = P(e[0]), b = P(e[1]), same = e[0] === e[1];
       var range = same ? a.getDate() + ' ' + M[a.getMonth()] + ' ' + a.getFullYear() : a.getDate() + ' ' + M[a.getMonth()] + ' – ' + b.getDate() + ' ' + M[b.getMonth()] + ' ' + b.getFullYear();
       var live = !same && a <= now && b >= now ? ' · happening now' : '';
       return '<div class="it"><div class="d"><b>' + a.getDate() + '</b><span>' + M[a.getMonth()] + '</span></div><div class="t"><strong>' + e[2] + '</strong><small>' + range + live + '</small><span class="tag ' + e[3] + '">' + e[3] + '</span></div></div>';
     }).join('');
+    };
+    draw();
+    // A page left open keeps itself current
+    setInterval(draw, 60000); document.addEventListener('visibilitychange', draw);
   }
 })();
 

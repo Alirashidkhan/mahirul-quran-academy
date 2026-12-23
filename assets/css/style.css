@@ -1691,3 +1691,16 @@ html:not([class*="lang-"]) .statement .big{font-size:clamp(1.5rem,2.7vw,2.35rem)
 @media (max-width:820px){.tile,.tile:last-child{min-height:0}.tile::after{font-size:3.7rem;line-height:1.55;margin-bottom:.3rem}}
 @media (min-width:821px){.tile:first-child{padding-inline-end:max(clamp(1.5rem,3.4vw,3.4rem),calc((100vw - 1240px)/2))}}
 @media (max-width:820px){.tile:first-child{padding-inline:1.25rem}}
+
+/* ===== PANELS v2: equal widths, centred; the word and its mihrab are one box, so letters cannot leave it ===== */
+.lp-tiles .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile,.tile:first-child,.tile:last-child{min-height:0;padding:1.8rem 1.5rem 1.9rem;align-items:center;justify-content:flex-start;text-align:center}
+.tile::before{display:none}
+.tile::after,.tile:hover::after{transform:none}
+.tile::after{box-sizing:border-box;flex:none;width:200px;height:210px;margin:0 0 1.1rem;padding:62px 0 0;font-size:3.9rem;line-height:104px;text-align:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 210' fill='none' stroke='%23ecd08a'%3E%3Cpath d='M3.0 207V100.0C3.0 43.7 59.3 28.2 100 3.0C140.7 28.2 197.0 43.7 197.0 100.0V207Z' fill='%23fff' fill-opacity='.09' stroke-width='1.6'/%3E%3Cpath d='M12.0 198V102.0C12.0 51.0 63.0 36.9 100 14.0C137.0 36.9 188.0 51.0 188.0 102.0V198Z' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 8' stroke-opacity='.8'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.tile p{max-width:34ch;margin-inline:auto}
+@media (max-width:820px){
+  .lp-tiles .grid3{grid-template-columns:1fr}
+  .tile,.tile:first-child,.tile:last-child{padding:1.4rem 1.25rem 1.5rem}
+  .tile::after{width:150px;height:158px;padding-top:46px;font-size:2.95rem;line-height:78px;margin-bottom:.8rem}
+}
