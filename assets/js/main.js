@@ -336,11 +336,8 @@
   function show(el) {
       io.unobserve(el);
       el.classList.add('rv-in');
-      el.addEventListener('animationend', function done(e) {
-        if (e.target !== el) return;
-        el.removeEventListener('animationend', done);
-        el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rvd');
-      });
+      // Finish by the clock, not by the animation, so a slow device can never leave a block half shown
+      setTimeout(function () { el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rvd'); }, 700);
   }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) show(en.target); });
@@ -396,14 +393,14 @@
       var to = +c.getAttribute('data-count'), from = +(c.getAttribute('data-from') || 0), t0 = null;
       (function step(t) {
         if (t0 === null) t0 = t;
-        var p = Math.min((t - t0) / 1300, 1); p = 1 - Math.pow(1 - p, 3);
+        var p = Math.min((t - t0) / 650, 1); p = 1 - Math.pow(1 - p, 3);
         c.textContent = Math.round(from + (to - from) * p);
         if (p < 1) requestAnimationFrame(step);
       })(performance.now());
     };
     var cio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { cio.unobserve(e.target); run(e.target); } });
-    }, { threshold: 0.4 });
+    }, { rootMargin: "0px 0px 120px 0px" });
     cs.forEach(function (c) { cio.observe(c); });
     setTimeout(function () { cs.forEach(function (c) { if (!c._r) c.textContent = c.getAttribute('data-count'); }); }, 20000);
   }

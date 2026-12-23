@@ -1002,7 +1002,7 @@ body.af ol.process span{color:#1f2430;font-size:.98rem;font-weight:500}
   ::view-transition-old(root){animation:vtOut .12s ease both}
   ::view-transition-new(root){animation:vtIn .18s ease both}
   main>:first-child .wrap>*{animation:lift .35s ease-out}
-  .rv{opacity:0}
+  .rv{opacity:.35;transform:translateY(20px)}
   .rv.rv-in{animation:rise .3s var(--rvd,0s) ease-out both}
   .langmenu:not([hidden]),.nav.open{animation:drop .22s ease both}
 }
@@ -1011,7 +1011,7 @@ body.af ol.process span{color:#1f2430;font-size:.98rem;font-weight:500}
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes vtOut{to{opacity:0}}
 @keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
-@media print{.rv{opacity:1!important}}
+@media print{.rv{opacity:1!important;transform:none!important}}
 
 /* Al Fitrah: the complete logo carries small lettering, so give it real size in the header and top switch */
 .bsw img.af-full{width:60px;height:42px}
@@ -1490,21 +1490,6 @@ body.af .vband{background:var(--g900)}
 }
 /* signature footer */
 .fmark{font:600 clamp(3.2rem,14.5vw,13.5rem)/1 var(--disp)!important;letter-spacing:-.035em;white-space:nowrap;text-align:center;color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.02));-webkit-background-clip:text;background-clip:text;padding:2.4rem 0 .6rem;user-select:none;overflow:hidden;direction:ltr}
-/* scroll-driven moments: run by the compositor, no script */
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference) and (min-width:821px){
-    .arcade svg,.arcade img{animation:walkin linear both;animation-timeline:scroll(root);animation-range:0 90vh}
-    .arcade svg{transform-origin:50% 72%}
-    .arcade img{transform-origin:50% 120%}
-    @keyframes walkin{to{transform:scale(1.22)}}
-    .vband .ar{animation:unveil linear both;animation-timeline:view();animation-range:entry 30% cover 42%}
-    @keyframes unveil{from{opacity:.12;transform:scale(.94)}to{opacity:1;transform:none}}
-  }
-}
-.fmark{font-size:clamp(2.6rem,11.6vw,10.4rem)!important;line-height:1.25!important;padding:1.6rem 0 0}
-.tile::before{-webkit-mask:linear-gradient(#000 25%,transparent 52%);mask:linear-gradient(#000 25%,transparent 52%)}
-.site-f{padding-bottom:5.4rem}
-
 /* ===== ALIGNMENT SYSTEM: one left edge, one type scale, one spacing scale ===== */
 .eyebrow{display:block;margin-bottom:.9rem;line-height:1.4}
 .tile:first-child{padding-inline-start:max(clamp(1.5rem,3.4vw,3.4rem),calc((100vw - 1240px)/2))}
@@ -1717,7 +1702,7 @@ html:not([class*="lang-"]) .statement .big{font-size:clamp(1.5rem,2.7vw,2.35rem)
 /* ===== SPEED: two font families, no perpetual or scroll-linked animation ===== */
 :root{--serif:"Playfair Display",Georgia,"Times New Roman",serif}
 .fx{display:none!important}
-.letters span,.arcade svg,.arcade img,.vband .ar{animation:none!important}
+.letters span{animation:none!important}
 
 /* Google's loading spinner never stops on its own */
 [class*="VIpgJd-ZVi9od-aZ2wEe"]{display:none!important;animation:none!important}
@@ -1725,3 +1710,33 @@ body{font-variant-numeric:lining-nums}
 @media (max-width:820px){.upc .it,.upc .it:first-child{padding:1.1rem 0}}
 
 :is(h1,h2,h3,h4,b,strong,em,.stats b,.upc .d b){font-variant-numeric:lining-nums!important}
+/* ===== MOTION: short, one-shot, transform and opacity only, so the graphics chip does the work ===== */
+.tile::after,.tile span,.btn,.ev a,.brand img{transition:transform .22s cubic-bezier(.2,.7,.2,1),background-color .15s,color .15s,border-color .15s}
+@media (prefers-reduced-motion:no-preference){
+  /* hero: the arcade opens, then the logo arrives; text only slides, so it is readable from the first frame */
+  .arcade svg{animation:arcIn .7s cubic-bezier(.16,.8,.24,1) both!important;transform-origin:50% 100%}
+  .arcade img{animation:logoIn .5s .28s cubic-bezier(.16,.8,.24,1) both!important}
+  .lp-hero .wrap>div:first-child>*,.af-hero .copy>*{animation:slideUp .5s cubic-bezier(.16,.8,.24,1) both}
+  :is(.lp-hero .wrap>div:first-child,.af-hero .copy)>:nth-child(2){animation-delay:.04s}
+  :is(.lp-hero .wrap>div:first-child,.af-hero .copy)>:nth-child(3){animation-delay:.08s}
+  :is(.lp-hero .wrap>div:first-child,.af-hero .copy)>:nth-child(4){animation-delay:.12s}
+  :is(.lp-hero .wrap>div:first-child,.af-hero .copy)>:nth-child(n+5){animation-delay:.16s}
+  /* blocks rise as they come into view */
+  .rv.rv-in{animation:riseIn .42s var(--rvd,0s) cubic-bezier(.16,.8,.24,1) both}
+  .tile.rv-in::after{animation:wordIn .4s var(--rvd,0s) cubic-bezier(.16,.8,.24,1) both!important}
+  .phead::before{animation:archUp .6s cubic-bezier(.16,.8,.24,1) both}
+  @keyframes arcIn{from{opacity:0;transform:translateY(34px) scale(.95)}to{opacity:var(--o1,1);transform:none}}
+  @keyframes logoIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+  @keyframes slideUp{from{transform:translateY(18px)}to{transform:none}}
+  @keyframes riseIn{from{opacity:.35;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @keyframes wordIn{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:none}}
+  @keyframes archUp{from{transform:translateY(30px)}to{transform:none}}
+  @media (hover:hover){
+    .tile:hover::after{transform:translateY(-5px) scale(1.03)}
+    .tile:hover span,.ev:hover a{transform:translateX(6px)}
+    html[dir=rtl] :is(.tile:hover span,.ev:hover a){transform:translateX(-6px)}
+    .btn:hover{transform:translateY(-2px)}
+  }
+  .btn:active{transform:scale(.97)}
+}
+.tile span,.ev a{display:inline-block}
