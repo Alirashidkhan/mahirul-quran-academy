@@ -1740,3 +1740,5 @@ body{font-variant-numeric:lining-nums}
   .btn:active{transform:scale(.97)}
 }
 .tile span,.ev a{display:inline-block}
+.block>ol.process{max-width:none}
+ol.process li::before{font-variant-numeric:lining-nums!important}

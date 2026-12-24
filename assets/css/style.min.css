@@ -1544,3 +1544,5 @@ html[dir=rtl] :is(.tile:hover span,.ev:hover a){transform:translateX(-6px)}
 .btn:active{transform:scale(.97)}
 }
 .tile span,.ev a{display:inline-block}
+.block>ol.process{max-width:none}
+ol.process li::before{font-variant-numeric:lining-nums!important}
